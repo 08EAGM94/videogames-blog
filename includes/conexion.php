@@ -1,11 +1,13 @@
 <?php
     //conexión
-    $serverName = "DESKTOP-PME76AI\\SQLEXPRESS, 1433";
+    $serverName = getenv("DB_SERVER").", ".getenv("PORT");
     $connectionInfo = array(
-        "Database" => "Phpandsql",
-        "UID" => "sa",
-        "PWD" => "1234",
-        "CharacterSet" => "UTF-8"
+        "Database" => getenv("DATABASE"),
+        "UID" => getenv("UID"),
+        "PWD" => getenv("PWD"),
+        "CharacterSet" => "UTF-8",
+        "Encrypt" => true,         
+        "TrustServerCertificate" => true
     );
    
     $db = sqlsrv_connect($serverName, $connectionInfo);
