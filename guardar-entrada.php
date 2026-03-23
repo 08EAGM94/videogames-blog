@@ -34,14 +34,11 @@
             
             $guardar = sqlsrv_query($db, $sql);
             header("Location: index.php");
+            exit;
         }else{
             $_SESSION["errores-entradas"] = $errores;
-            if(isset($_GET["editar"])){
-                header("Location: editar-entrada.php?id=".$_GET["editar"]);
-            }else{
-                header("Location: crear-entradas.php");
-            }
-            
+            (isset($_GET["editar"])) ? header("Location: editar-entrada.php?id=".$_GET["editar"]) : header("Location: crear-entradas.php");
+            exit;
         }
     }
     

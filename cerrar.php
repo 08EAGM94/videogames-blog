@@ -1,5 +1,5 @@
 <?php
-    if(!isset($_SESSION)){
+    if(empty($_SESSION)){
         session_start();
     }
     
@@ -10,4 +10,5 @@
     }
     
     header("Location: index.php");
+    exit;
 ?>

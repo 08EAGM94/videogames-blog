@@ -1,5 +1,5 @@
-<?php require_once 'includes/redireccion.php';?>
-<?php require_once 'includes/cabecera.php';?>     
+<?php require_once 'includes/cabecera.php';?>
+<?php require_once 'includes/redireccion.php';?>     
     <?php require_once 'includes/lateral.php'; ?>
     <div id="principal">
         <h1>Crear categorías</h1>
@@ -9,11 +9,12 @@
         </p>
         <br/>
         <form action="guardar-categoria.php" method="POST">
+            <?=(isset($_SESSION["errores"])) ? mostrarError($_SESSION["errores"], "nombre") : "";?>
             <label for="nombre">Nombre de la categoría</label>
             <input type="text" name="nombre"/>
             
             <input type="submit" value="Guardar"/>
         </form>
-        
+        <?php vaciarSesiones(); ?>
     </div>    
 <?php require_once 'includes/pie.php';?>

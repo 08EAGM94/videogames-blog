@@ -1,9 +1,6 @@
 <?php
 if(isset($_POST)){
     require_once 'includes/conexion.php';
-    if(!isset($_SESSION)){
-        session_start();
-    }
    
     //Recoger los valores del formulario de registro
     $nombre = (isset($_POST["nombre"])) ? $_POST["nombre"] : false;
@@ -53,6 +50,7 @@ if(isset($_POST)){
         
     }
     header("Location: index.php");
+    exit;
 }
     
 ?>

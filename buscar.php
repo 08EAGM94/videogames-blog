@@ -1,9 +1,3 @@
-
-<?php
-   if(!isset($_POST["busqueda"]) || empty(trim($_POST["busqueda"]))){
-       header("Location: index.php");
-   }   
-?>
 <?php require_once 'includes/cabecera.php';?>     
     <?php require_once 'includes/lateral.php'; ?>
     <!-- CAJA PRINCIPAL -->
@@ -11,6 +5,10 @@
         
         <h1>Busqueda: "<?=$_POST["busqueda"]?>"</h1>
         <?php
+        if(empty(trim($_POST["busqueda"]))){
+            header("Location: index.php");
+            exit;
+        } 
         $busqueda = conseguirEntradas($db, 0, 0, $_POST["busqueda"]);
         if ($busqueda):
             while ($entries = sqlsrv_fetch_array($busqueda, SQLSRV_FETCH_ASSOC)):?>

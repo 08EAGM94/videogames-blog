@@ -6,15 +6,17 @@
         //Validar los datos antes de guardarlos en la base de datos
         if(empty($nombre) || preg_match('/[0-9]+/', $nombre) ||
                 preg_match('/[!@#$%^&*(),.?":{}|<>]+/', $nombre)){
-            $errores["nombre"] = "El nombre no es valido"; 
+            $errores["nombre"] = "La categoría no es válida"; 
         }
+
+        $_SESSION["errores"] = $errores;
         
         if(sizeof($errores) == 0){
             $sql = "INSERT INTO Categorias VALUES('$nombre');";
             $guardar = sqlsrv_query($db, $sql);
         }
     }
-    
-    header("Location: index.php");
+    header("Location: crear-categoria.php");
+    exit; 
 ?>
 

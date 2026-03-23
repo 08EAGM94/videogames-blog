@@ -1,14 +1,16 @@
-<?php require_once 'includes/redireccion.php';?>
 <?php require_once 'includes/conexion.php';?>
+<?php require_once 'includes/redireccion.php';?>
 <?php require_once 'includes/helpers.php';?> 
 <?php
    if($_GET["id"] <= 0){
        header("Location: index.php");
+       exit;
    }
    $entradaActual = conseguirEntrada($db, $_GET["id"]);
    
    if(!isset($entradaActual)){
        header("Location: index.php");
+       exit;
    }
 ?>
 <?php require_once 'includes/cabecera.php';?>     
